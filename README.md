@@ -2,7 +2,7 @@
 
 ## 📌 Proje Durumu
 
-> Bu proje, Coral Travel'daki staj sürecimde içerik üretimi ile geliştirme arasındaki akışı standartlaştırmak ve çıktıları hazır kod şablonlarına entegre etmek amacıyla geliştirdiğim ilk prototiptir. Stajımın sona ermesi nedeniyle geliştirmeye devam edemedim; sunumumun ardından fikir ekip tarafından devralınıp genişletilerek kullanıma alındı. Bu repo, ilk prototip ve konsept çalışması olarak arşivlenmiştir.
+> Bu proje, Coral Travel'daki staj sürecimde içerik üretimi ile geliştirme arasındaki akışı standartlaştırmak ve çıktıları hazır kod şablonlarına entegre etmek amacıyla geliştirdiğim ilk prototiptir. Stajımın sona ermesi nedeniyle geliştirmeye devam edemedim; sunumumun ardından fikir ekip tarafından devralınıp genişletilerek kullanıma alındı. Şirket, aktif olarak projeyi kullanıyor. Bu repo, ilk prototip ve konsept çalışması olarak arşivlenmiştir.
 
 ---
 
@@ -159,7 +159,7 @@ coral-draft/
 
 ## 📌 Статус проекта
 
-> Этот проект представляет собой первый прототип, созданный мной во время стажировки в Coral Travel для стандартизации рабочего процесса между контент-командой и разработкой с последующей интеграцией в готовые шаблоны кода. В связи с завершением стажировки я не смог продолжить его развитие; после презентации идея была подхвачена и расширена командой и впоследствии внедрена в работу. Данный репозиторий сохранён как архив первоначального прототипа и концепции.
+> Этот проект представляет собой первый прототип, созданный мной во время стажировки в Coral Travel для стандартизации рабочего процесса между контент-командой и разработкой с последующей интеграцией в готовые шаблоны кода. В связи с завершением стажировки я не смог продолжить его развитие; после презентации идея была подхвачена и расширена командой и впоследствии внедрена в работу. Компания активно использует проект. Данный репозиторий сохранён как архив первоначального прототипа и концепции.
 
 ---
 
@@ -318,7 +318,7 @@ coral-draft/
 
 ## 📌 Project Status
 
-> This project is the initial prototype I built during my internship at Coral Travel to standardize the workflow between content writers and developers, with the goal of feeding structured output directly into ready-made code templates. Since my internship came to an end, I was unable to continue developing it; following my presentation, the team picked up the concept, expanded it further, and put it into use. This repository is kept archived as the original prototype and proof of concept.
+> This project is the initial prototype I built during my internship at Coral Travel to standardize the workflow between content writers and developers, with the goal of feeding structured output directly into ready-made code templates. Since my internship came to an end, I was unable to continue developing it; following my presentation, the team picked up the concept, expanded it further, and put it into use. The company is actively using the project. This repository is kept archived as the original prototype and proof of concept.
 
 ---
 
