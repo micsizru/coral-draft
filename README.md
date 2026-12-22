@@ -24,7 +24,7 @@ Geleneksel içerik oluşturma süreçlerinde yazarlar genellikle Google Docs vey
 
 ### 1. Kısa Vadeli Kazanım (Standardizasyon)
 
-Yazarlara yalnızca belirlenmiş blok türlerini (H1-H4, Paragraf, Görsel/URL) ve izin verilen biçimlendirmeleri (**Bold**, _Italic_, Link) kullanma imkanı tanır. Böylece yazılımcının "içeriği web formatına dönüştürme" yükü ortadan kalkar.
+Yazarlara yalnızca belirlenmiş satır türlerini (H1–H4, Paragraf, Görsel Linki, Yazılımcıya Not) ve izin verilen biçimlendirmeleri (**Bold**, _Italic_, Link) kullanma imkanı tanır. Böylece yazılımcının "içeriği web formatına dönüştürme" yükü ortadan kalkar.
 
 ### 2. Uzun Vadeli Kazanım (Otomasyon Potansiyeli)
 
@@ -37,12 +37,13 @@ Sistemin ürettiği çıktı **temiz ve şematik bir JSON** veri yapısıdır. B
 
 ## ✨ Öne Çıkan Özellikler
 
-- **🧱 Modüler Blok Mimarısı:** İçerik; Bloklar ve bu bloklara bağlı başlık/paragraf satırları halinde yönetilir.
-- **✍️ Hijyenik Rich Text Desteği:** Yalnızca anlamsal (semantic) HTML etiketlerine (`<b>`, `<i>`, `<a>`) izin veren özel sanitizer yapısı.
-- **💾 Gerçek Zamanlı Bulut Otokayıt (Autosave Engine):** Yazarken kaybolma riski olmayan debounce ve reactive state tabanlı otokayut mekanizması.
+- **🧱 Modüler Blok Mimarısı:** İçerik; Bloklar ve bu bloklara bağlı başlık/paragraf/görsel linki/geliştirici notu (`devnote`) satırları halinde yönetilir.
+- **✍️ Temiz Rich Text Desteği:** Yapıştırmada dış biçimlendirmeleri ayıklayıp düz metin (`text/plain`) ekler; yazım sırasında `<div>` etiketlerini temizler, başlık/görsel linki dönüşümlerinde HTML etiketlerini soyar. `Ctrl+B`, `Ctrl+I`, `Ctrl+K` kısayolları ve format temizleme aracı içerir.
+- **💾 Gerçek Zamanlı Yerel Otokayıt (Autosave Engine):** Debounce ve reaktif state tabanlı mekanizma ile taslaklar yerel `documents/` dizinine JSON olarak otomatik kaydedilir. Silinen taslaklar kalıcı olarak silinmek yerine `documents/deleted/` klasörüne zaman damgalı arşivlenir (Soft Delete).
+- **🌐 Çoklu Dil Desteği (TR / RU / EN):** `translations.js` üzerinden Türkçe, Rusça ve İngilizce arayüz desteği (varsayılan `ru`, seçim `localStorage`'da saklanır).
 - **📄 Çifte Dışa Aktarım (Dual Export):**
   - **JSON Export:** Web uygulamaları, API'ler ve CMS entegrasyonları için yapısını koruyan temiz AST çıktısı.
-  - **DOCX Export:** Word uyumlu, zengin metin stillerini (`docx.js` motoru ile) birebir koruyan doküman çıktısı.
+  - **DOCX Export:** Word uyumlu, zengin metin stillerini ve sarı vurgulu geliştirici notlarını (`docx.js` motoru ile) koruyan doküman çıktısı.
 
 ---
 
@@ -58,7 +59,7 @@ Proje, frontend tarafında reaktif ve modüler bir mimari sunmak için **Vue 3 C
 | [ Content Input ] (Write / Paste Clean Text)                         |
 | │                                                                     |
 | ▼                                                                     |
-| [ Sanitization & DOM Parser ] (Strip , inline CSS, keep semantic)    |
+| [ Content Clean-up & DOM Parser ] (Plain-text paste, strip <div>)      |
 | │                                                                     |
 | ▼                                                                     |
 | [ Reactive State Manager ] (useEditor.js Composable)                 |
@@ -66,12 +67,12 @@ Proje, frontend tarafında reaktif ve modüler bir mimari sunmak için **Vue 3 C
 | ├───────────────────────────────┐                                      |
 | ▼                             ▼                                      |
 | [ Autosave API / Flask ]       [ Export Engines ]                    |
-| (Local/Cloud Sync JSON)        ├── JSON Engine (Clean AST)            |
+| (Local JSON Storage)           ├── JSON Engine (Clean AST)            |
 |                               └── DOCX Engine (docx.js Parser)        |
 +-----------------------------------------------------------------------+
 ```
 
-### Keyfi Kararlar ve Teknik Zırhlandırma
+### Mühendislik Kararları ve Teknik İyileştirmeler
 
 1. **`contenteditable` Tutarsızlıklarının Giderilmesi:**
    Tarayıcıların varsayılan `contenteditable` davranışları (paragraf ortasında `div` oluşturma, imlecin başa zıplaması vb.) özelleştirilmiş `getCursorPosition` ve `setCursorPosition` algoritmalarıyla tamamen soyutlanmıştır.
@@ -88,11 +89,11 @@ Yazarın girdiği içerik arka planda şu temiz ve şematik yapıda saklanır:
 
 ```json
 {
-  "name": "Antalya Gezi Rehberi Taslağı",
-  "meta": {
-    "title": "Antalya Gezi Rehberi 2026",
-    "url": "antalya-gezi-rehberi",
-    "description": "Antalya'da gezilecek yerler ve tatil rotaları."
+  "seo": {
+    "h1": "Antalya Tatil Rehberi",
+    "metaTitle": "Antalya Gezi Rehberi 2026",
+    "metaDescription": "Antalya'da gezilecek yerler ve tatil rotaları.",
+    "url": "antalya-gezi-rehberi"
   },
   "blocks": [
     {
@@ -118,11 +119,15 @@ Yazarın girdiği içerik arka planda şu temiz ve şematik yapıda saklanır:
 coral-draft/
 ├── app.py                      # Flask API ve Dosya Yolu Yönetimi
 ├── requirements.txt            # Python Bağımlılıkları
+├── run.bat                     # Windows Tek Tıkla Başlatma Betiği
 ├── static/
 │   ├── css/
 │   │   └── style.css           # Editör Stilleri ve Tipografi
 │   └── js/
 │       ├── app.js              # Vue 3 Ana Uygulama Girişi
+│       ├── config/
+│       │   ├── editorConfig.js # Satır Türleri ve Otokayıt Ayarları
+│       │   └── translations.js # Çoklu Dil Sözlüğü (TR / RU / EN)
 │       ├── composables/
 │       │   └── useEditor.js    # Editör Mantığı, State ve DOM Yönetimi
 │       ├── services/
@@ -133,7 +138,20 @@ coral-draft/
 ├── templates/
 │   └── index.html              # Ana Arayüz Şablonu
 └── documents/                  # Saklanan Taslak JSON Verileri
+    └── deleted/                # Arşivlenen (Soft Delete) Taslaklar
 ```
+
+## 🚀 Kurulum ve Çalıştırma
+
+- **Windows:** `run.bat` dosyasını çalıştırın (`.venv` oluşturur, bağımlılıkları kurar ve tarayıcıyı açar).
+- **Manuel:** `pip install -r requirements.txt` ardından `python app.py` çalıştırıp `http://127.0.0.1:5213` adresine gidin.
+- **API Endpoint'leri:** `GET /api/docs`, `POST /api/save`, `GET /api/doc/<doc_id>`, `DELETE /api/doc/<doc_id>`
+
+## 📌 Proje Durumu
+
+> Bu proje, Coral Travel'daki staj sürecimde içerik üretimi ile geliştirme arasındaki akışı standartlaştırmak ve çıktıları hazır kod şablonlarına entegre etmek amacıyla geliştirdiğim ilk prototiptir. Stajımın sona ermesi nedeniyle geliştirmeye devam edemedim; sunumumun ardından fikir ekip tarafından devralınıp genişletilerek kullanıma alındı. Bu repo, ilk prototip ve konsept çalışması olarak arşivlenmiştir.
+
+---
 
 # 🪸 Coral Draft
 
@@ -161,7 +179,7 @@ coral-draft/
 
 ### 1. Краткосрочная выгода (Стандартизация)
 
-Авторы могут использовать только заранее определенные типы блоков (H1–H4, Параграф, Изображение/URL) и разрешенные элементы форматирования (**Bold**, _Italic_, Ссылка). Благодаря этому разработчикам больше не требуется вручную адаптировать контент для публикации.
+Авторы могут использовать только заранее определенные типы строк (H1–H4, Параграф, Ссылка на изображение, Заметка для разработчика) и разрешенные элементы форматирования (**Bold**, _Italic_, Ссылка). Благодаря этому разработчикам больше не требуется вручную адаптировать контент для публикации.
 
 ### 2. Долгосрочная выгода (Потенциал автоматизации)
 
@@ -174,12 +192,13 @@ coral-draft/
 
 ## ✨ Ключевые возможности
 
-- **🧱 Модульная блочная архитектура:** Контент организован в блоки и строки заголовков/параграфов внутри этих блоков.
-- **✍️ Гигиеничная поддержка Rich Text:** Собственный механизм очистки (sanitizer), разрешающий только семантические HTML-теги (`<b>`, `<i>`, `<a>`).
-- **💾 Автосохранение в реальном времени (Autosave Engine):** Debounce- и reactive state-механизм, минимизирующий риск потери данных во время работы.
+- **🧱 Модульная блочная архитектура:** Контент организован в блоки, содержащие строки заголовков, параграфов, ссылок на изображения и заметок для разработчика (`devnote`).
+- **✍️ Чистая поддержка Rich Text:** Вставка выполняется как простой текст (`text/plain`) без внешнего форматирования; при вводе удаляются лишние теги `<div>`, а при переходе к заголовкам и ссылкам на изображения очищаются HTML-теги. Поддерживаются сочетания клавиш `Ctrl+B`, `Ctrl+I`, `Ctrl+K` и сброс форматирования.
+- **💾 Локальное автосохранение в реальном времени (Autosave Engine):** Debounce- и reactive state-механизм автоматически сохраняет черновики в локальную папку `documents/` в формате JSON. Удалённые черновики перемещаются в архив `documents/deleted/` с меткой времени (Soft Delete).
+- **🌐 Мультиязычность (TR / RU / EN):** Интерфейс поддерживает турецкий, русский и английский языки через `translations.js` (по умолчанию `ru`, выбор сохраняется в `localStorage`).
 - **📄 Двойной экспорт (Dual Export):**
   - **Экспорт в JSON:** Чистая AST-структура для веб-приложений, API и интеграции с CMS.
-  - **Экспорт в DOCX:** Документ Microsoft Word с полным сохранением форматирования благодаря движку `docx.js`.
+  - **Экспорт в DOCX:** Документ Microsoft Word с сохранением форматирования и жёлтым выделением заметок для разработчика благодаря движку `docx.js`.
 
 ---
 
@@ -195,7 +214,7 @@ coral-draft/
 | [ Content Input ] (Write / Paste Clean Text)                         |
 | │                                                                     |
 | ▼                                                                     |
-| [ Sanitization & DOM Parser ] (Strip , inline CSS, keep semantic)    |
+| [ Content Clean-up & DOM Parser ] (Plain-text paste, strip <div>)      |
 | │                                                                     |
 | ▼                                                                     |
 | [ Reactive State Manager ] (useEditor.js Composable)                 |
@@ -203,7 +222,7 @@ coral-draft/
 | ├───────────────────────────────┐                                      |
 | ▼                             ▼                                      |
 | [ Autosave API / Flask ]       [ Export Engines ]                    |
-| (Local/Cloud Sync JSON)        ├── JSON Engine (Clean AST)            |
+| (Local JSON Storage)           ├── JSON Engine (Clean AST)            |
 |                               └── DOCX Engine (docx.js Parser)        |
 +-----------------------------------------------------------------------+
 ```
@@ -227,11 +246,11 @@ coral-draft/
 
 ```json
 {
-  "name": "Черновик путеводителя по Анталье",
-  "meta": {
-    "title": "Путеводитель по Анталье 2026",
-    "url": "antalya-gezi-rehberi",
-    "description": "Места для посещения и туристические маршруты в Анталье."
+  "seo": {
+    "h1": "Путеводитель по отдыху в Анталье",
+    "metaTitle": "Путеводитель по Анталье 2026",
+    "metaDescription": "Места для посещения и туристические маршруты в Анталье.",
+    "url": "antalya-gezi-rehberi"
   },
   "blocks": [
     {
@@ -257,11 +276,15 @@ coral-draft/
 coral-draft/
 ├── app.py                      # Flask API и управление файловыми путями
 ├── requirements.txt            # Зависимости Python
+├── run.bat                     # Скрипт запуска в один клик для Windows
 ├── static/
 │   ├── css/
 │   │   └── style.css           # Стили редактора и типографика
 │   └── js/
 │       ├── app.js              # Точка входа Vue 3
+│       ├── config/
+│       │   ├── editorConfig.js # Типы строк и настройки автосохранения
+│       │   └── translations.js # Словарь локализации (TR / RU / EN)
 │       ├── composables/
 │       │   └── useEditor.js    # Логика редактора, состояние и работа с DOM
 │       ├── services/
@@ -272,7 +295,20 @@ coral-draft/
 ├── templates/
 │   └── index.html              # Основной шаблон интерфейса
 └── documents/                  # Сохраненные JSON-черновики
+    └── deleted/                # Архив удаленных черновиков (Soft Delete)
 ```
+
+## 🚀 Установка и запуск
+
+- **Windows:** Запустите `run.bat` (создаст `.venv`, установит зависимости и откроет браузер).
+- **Вручную:** `pip install -r requirements.txt`, затем `python app.py` и откройте `http://127.0.0.1:5213`.
+- **API-эндпоинты:** `GET /api/docs`, `POST /api/save`, `GET /api/doc/<doc_id>`, `DELETE /api/doc/<doc_id>`
+
+## 📌 Статус проекта
+
+> Этот проект представляет собой первый прототип, созданный мной во время стажировки в Coral Travel для стандартизации рабочего процесса между контент-командой и разработкой с последующей интеграцией в готовые шаблоны кода. В связи с завершением стажировки я не смог продолжить его развитие; после презентации идея была подхвачена и расширена командой и впоследствии внедрена в работу. Данный репозиторий сохранён как архив первоначального прототипа и концепции.
+
+---
 
 # 🪸 Coral Draft
 
@@ -300,7 +336,7 @@ In traditional content creation workflows, writers typically use Google Docs or 
 
 ### 1. Short-Term Benefit (Standardization)
 
-Writers are limited to predefined block types (H1–H4, Paragraph, Image/URL) and approved formatting options (**Bold**, _Italic_, and Links). This completely removes the developer's responsibility of converting raw content into production-ready web content.
+Writers are limited to predefined line types (H1–H4, Paragraph, Image Link, Developer Note) and approved formatting options (**Bold**, _Italic_, and Links). This completely removes the developer's responsibility of converting raw content into production-ready web content.
 
 ### 2. Long-Term Benefit (Automation Potential)
 
@@ -313,12 +349,13 @@ The editor produces a **clean, structured JSON** output. This enables:
 
 ## ✨ Key Features
 
-- **🧱 Modular Block Architecture:** Content is organized into blocks containing structured heading and paragraph lines.
-- **✍️ Clean Rich Text Support:** A custom sanitizer allows only semantic HTML tags (`<b>`, `<i>`, `<a>`), preventing unwanted markup.
-- **💾 Real-Time Cloud Autosave (Autosave Engine):** Debounce- and reactive state-based autosave mechanism minimizes the risk of data loss while writing.
+- **🧱 Modular Block Architecture:** Content is organized into blocks containing headings, paragraphs, image links, and developer note (`devnote`) lines.
+- **✍️ Clean Rich Text Support:** Pastes as plain text (`text/plain`) to strip external formatting, removes extra `<div>` tags during input, and strips HTML tags when switching to heading/image link lines. Includes `Ctrl+B`, `Ctrl+I`, `Ctrl+K` shortcuts and format clearing.
+- **💾 Real-Time Local Autosave (Autosave Engine):** Debounce- and reactive state-based autosave writes drafts as JSON files into the local `documents/` directory. Deleted drafts are moved to `documents/deleted/` with a timestamp (Soft Delete) instead of being permanently removed.
+- **🌐 Multi-Language Support (TR / RU / EN):** Turkish, Russian, and English UI via `translations.js` (defaults to `ru`, preference saved in `localStorage`).
 - **📄 Dual Export System:**
   - **JSON Export:** Clean AST output designed for web applications, APIs, and CMS integrations.
-  - **DOCX Export:** Microsoft Word-compatible documents with full preservation of rich text formatting using the `docx.js` engine.
+  - **DOCX Export:** Microsoft Word-compatible documents preserving rich text formatting and yellow-highlighted developer notes using the `docx.js` engine.
 
 ---
 
@@ -334,7 +371,7 @@ The frontend is built with **Vue 3 Composition API**, providing a reactive and m
 | [ Content Input ] (Write / Paste Clean Text)                         |
 | │                                                                     |
 | ▼                                                                     |
-| [ Sanitization & DOM Parser ] (Strip , inline CSS, keep semantic)    |
+| [ Content Clean-up & DOM Parser ] (Plain-text paste, strip <div>)      |
 | │                                                                     |
 | ▼                                                                     |
 | [ Reactive State Manager ] (useEditor.js Composable)                 |
@@ -342,7 +379,7 @@ The frontend is built with **Vue 3 Composition API**, providing a reactive and m
 | ├───────────────────────────────┐                                      |
 | ▼                             ▼                                      |
 | [ Autosave API / Flask ]       [ Export Engines ]                    |
-| (Local/Cloud Sync JSON)        ├── JSON Engine (Clean AST)            |
+| (Local JSON Storage)           ├── JSON Engine (Clean AST)            |
 |                               └── DOCX Engine (docx.js Parser)        |
 +-----------------------------------------------------------------------+
 ```
@@ -366,11 +403,11 @@ Content created by the writer is stored internally in the following clean and st
 
 ```json
 {
-  "name": "Antalya Travel Guide Draft",
-  "meta": {
-    "title": "Antalya Travel Guide 2026",
-    "url": "antalya-gezi-rehberi",
-    "description": "Places to visit and travel routes in Antalya."
+  "seo": {
+    "h1": "Antalya Vacation Guide",
+    "metaTitle": "Antalya Travel Guide 2026",
+    "metaDescription": "Places to visit and travel routes in Antalya.",
+    "url": "antalya-gezi-rehberi"
   },
   "blocks": [
     {
@@ -396,11 +433,15 @@ Content created by the writer is stored internally in the following clean and st
 coral-draft/
 ├── app.py                      # Flask API & File Management
 ├── requirements.txt            # Python Dependencies
+├── run.bat                     # One-Click Windows Launcher
 ├── static/
 │   ├── css/
 │   │   └── style.css           # Editor Styling & Typography
 │   └── js/
 │       ├── app.js              # Vue 3 Application Entry Point
+│       ├── config/
+│       │   ├── editorConfig.js # Line Types & Autosave Config
+│       │   └── translations.js # Localization Dictionary (TR / RU / EN)
 │       ├── composables/
 │       │   └── useEditor.js    # Editor Logic, State & DOM Management
 │       ├── services/
@@ -411,4 +452,15 @@ coral-draft/
 ├── templates/
 │   └── index.html              # Main Interface Template
 └── documents/                  # Stored JSON Draft Files
+    └── deleted/                # Archived (Soft-Deleted) Drafts
 ```
+
+## 🚀 Getting Started
+
+- **Windows:** Run `run.bat` (creates `.venv`, installs dependencies, and opens the browser).
+- **Manual:** Run `pip install -r requirements.txt`, then `python app.py`, and visit `http://127.0.0.1:5213`.
+- **API Endpoints:** `GET /api/docs`, `POST /api/save`, `GET /api/doc/<doc_id>`, `DELETE /api/doc/<doc_id>`
+
+## 📌 Project Status
+
+> This project is the initial prototype I built during my internship at Coral Travel to standardize the workflow between content writers and developers, with the goal of feeding structured output directly into ready-made code templates. Since my internship came to an end, I was unable to continue developing it; following my presentation, the team picked up the concept, expanded it further, and put it into use. This repository is kept archived as the original prototype and proof of concept.
