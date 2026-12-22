@@ -1,5 +1,11 @@
 # 🪸 Coral Draft
 
+## 📌 Proje Durumu
+
+> Bu proje, Coral Travel'daki staj sürecimde içerik üretimi ile geliştirme arasındaki akışı standartlaştırmak ve çıktıları hazır kod şablonlarına entegre etmek amacıyla geliştirdiğim ilk prototiptir. Stajımın sona ermesi nedeniyle geliştirmeye devam edemedim; sunumumun ardından fikir ekip tarafından devralınıp genişletilerek kullanıma alındı. Bu repo, ilk prototip ve konsept çalışması olarak arşivlenmiştir.
+
+---
+
 > **İçerik Yazarı İçin Standardizasyon, Yazılımcı İçin Otomasyon.**
 
 `Coral Draft`, web platformları için içerik üreten yazarların (copywriter/SEO editörleri) serbest formatta hazırladığı dokümanları standart bir veri mimarisine oturtan, **yapılandırılmış bir içerik editörüdür (Structured Content Editor)**.
@@ -147,13 +153,15 @@ coral-draft/
 - **Manuel:** `pip install -r requirements.txt` ardından `python app.py` çalıştırıp `http://127.0.0.1:5213` adresine gidin.
 - **API Endpoint'leri:** `GET /api/docs`, `POST /api/save`, `GET /api/doc/<doc_id>`, `DELETE /api/doc/<doc_id>`
 
-## 📌 Proje Durumu
-
-> Bu proje, Coral Travel'daki staj sürecimde içerik üretimi ile geliştirme arasındaki akışı standartlaştırmak ve çıktıları hazır kod şablonlarına entegre etmek amacıyla geliştirdiğim ilk prototiptir. Stajımın sona ermesi nedeniyle geliştirmeye devam edemedim; sunumumun ardından fikir ekip tarafından devralınıp genişletilerek kullanıma alındı. Bu repo, ilk prototip ve konsept çalışması olarak arşivlenmiştir.
-
 ---
 
 # 🪸 Coral Draft
+
+## 📌 Статус проекта
+
+> Этот проект представляет собой первый прототип, созданный мной во время стажировки в Coral Travel для стандартизации рабочего процесса между контент-командой и разработкой с последующей интеграцией в готовые шаблоны кода. В связи с завершением стажировки я не смог продолжить его развитие; после презентации идея была подхвачена и расширена командой и впоследствии внедрена в работу. Данный репозиторий сохранён как архив первоначального прототипа и концепции.
+
+---
 
 > **Стандартизация для контент-редактора, автоматизация для разработчика.**
 
@@ -304,13 +312,15 @@ coral-draft/
 - **Вручную:** `pip install -r requirements.txt`, затем `python app.py` и откройте `http://127.0.0.1:5213`.
 - **API-эндпоинты:** `GET /api/docs`, `POST /api/save`, `GET /api/doc/<doc_id>`, `DELETE /api/doc/<doc_id>`
 
-## 📌 Статус проекта
-
-> Этот проект представляет собой первый прототип, созданный мной во время стажировки в Coral Travel для стандартизации рабочего процесса между контент-командой и разработкой с последующей интеграцией в готовые шаблоны кода. В связи с завершением стажировки я не смог продолжить его развитие; после презентации идея была подхвачена и расширена командой и впоследствии внедрена в работу. Данный репозиторий сохранён как архив первоначального прототипа и концепции.
-
 ---
 
 # 🪸 Coral Draft
+
+## 📌 Project Status
+
+> This project is the initial prototype I built during my internship at Coral Travel to standardize the workflow between content writers and developers, with the goal of feeding structured output directly into ready-made code templates. Since my internship came to an end, I was unable to continue developing it; following my presentation, the team picked up the concept, expanded it further, and put it into use. This repository is kept archived as the original prototype and proof of concept.
+
+---
 
 > **Standardization for Content Writers, Automation for Developers.**
 
@@ -460,7 +470,3 @@ coral-draft/
 - **Windows:** Run `run.bat` (creates `.venv`, installs dependencies, and opens the browser).
 - **Manual:** Run `pip install -r requirements.txt`, then `python app.py`, and visit `http://127.0.0.1:5213`.
 - **API Endpoints:** `GET /api/docs`, `POST /api/save`, `GET /api/doc/<doc_id>`, `DELETE /api/doc/<doc_id>`
-
-## 📌 Project Status
-
-> This project is the initial prototype I built during my internship at Coral Travel to standardize the workflow between content writers and developers, with the goal of feeding structured output directly into ready-made code templates. Since my internship came to an end, I was unable to continue developing it; following my presentation, the team picked up the concept, expanded it further, and put it into use. This repository is kept archived as the original prototype and proof of concept.
